@@ -16,6 +16,7 @@
   h2 {
     font-size: 32px;
     color: #ff3366;
+    margin-bottom: 100px;
   }
 
   button {
@@ -26,6 +27,7 @@
     cursor: pointer;
     position: absolute;
     transition: 0.3s ease;
+    transform: translate(-50%, -50%);
   }
 
   #yes, #yes2, #yes3 {
@@ -103,19 +105,23 @@ function showSecondQuestion() {
     <button id="no2">No 😒</button>
   `;
 
-  const no2 = document.getElementById("no2");
   const yes2 = document.getElementById("yes2");
+  const no2 = document.getElementById("no2");
 
-  no2.style.position = yes2.style.position = "absolute";
-  no2.style.left = "55%";
-  no2.style.top = "60%";
-  yes2.style.left = "45%";
-  yes2.style.top = "60%";
+  // Position buttons below heading
+  yes2.style.left = "40%";
+  yes2.style.top = "70%";
+  no2.style.left = "60%";
+  no2.style.top = "70%";
 
+  // Make No button dodge
   no2.addEventListener("mouseover", () => moveButton(no2));
   no2.addEventListener("click", () => moveButton(no2));
 
   yes2.onclick = showTrustQuestion;
+
+  // Start floating hearts again
+  setInterval(createHeart, 200);
 }
 
 // Third question: trust
@@ -129,13 +135,12 @@ function showTrustQuestion() {
   const yes3 = document.getElementById("yes3");
   const no3 = document.getElementById("no3");
 
-  yes3.style.position = no3.style.position = "absolute";
-  yes3.style.left = "45%";
-  yes3.style.top = "60%";
-  no3.style.left = "55%";
-  no3.style.top = "60%";
+  yes3.style.left = "40%";
+  yes3.style.top = "70%";
+  no3.style.left = "60%";
+  no3.style.top = "70%";
 
-  // Prompt input for Yes
+  // Yes prompt
   yes3.onclick = () => {
     const answer = prompt("I wanna know how much do you trust me 💖");
     if(answer) {
@@ -144,7 +149,7 @@ function showTrustQuestion() {
     finalMessage();
   };
 
-  // Prompt input for No
+  // No prompt
   no3.onclick = () => {
     const answer = prompt("I understand, I would love to know what can I do to earn that trust 💕");
     if(answer) {
@@ -171,5 +176,7 @@ function finalMessage() {
 document.getElementById("yes").onclick = yesClick;
 </script>
 
+</body>
+</html>
 </body>
 </html>
