@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<style>
+  body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: #ffe6f0;
+    padding-top: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h2 {
+    font-size: 32px;
+    color: #ff3366;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s ease;
+  }
+
+  #yes, #yes2, #yes3 {
+    background: #ff4d88;
+    color: white;
+  }
+
+  #no, #no2, #no3 {
+    background: #ccc;
+  }
+
+  .heart {
+    position: fixed;
+    font-size: 20px;
+    animation: floatUp 2s linear forwards;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-100px) scale(1.2); }
+    100% { transform: translateY(-200px) scale(1); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h2>Do you love me? ❤️</h2>
+
+<button id="yes">Yes 💕</button>
+<button id="no">No 😒</button>
+
+<audio id="sound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
+<script>
+const sound = document.getElementById("sound");
+
+function moveButton(btn) {
+  const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = window.innerHeight + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 2000);
+}
+
+// First Yes click
+function yesClick() {
+  sound.play();
+  const heartInterval = setInterval(createHeart, 200);
+
+  setTimeout(() => {
+    clearInterval(heartInterval);
+    showSecondQuestion();
+  }, 1500);
+}
+
+// First No button
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => moveButton(noBtn));
+noBtn.addEventListener("click", () => moveButton(noBtn));
+
+// Second question
+function showSecondQuestion() {
+  document.body.innerHTML = `
+    <h2>Will you stay with me forever? ❤️</h2>
+    <button id="yes2">Yes 💕</button>
+    <button id="no2">No 😒</button>
+  `;
+
+  const no2 = document.getElementById("no2");
+  const yes2 = document.getElementById("yes2");
+
+  no2.style.position = yes2.style.position = "absolute";
+  no2.style.left = "55%";
+  no2.style.top = "60%";
+  yes2.style.left = "45%";
+  yes2.style.top = "60%";
+
+  no2.addEventListener("mouseover", () => moveButton(no2));
+  no2.addEventListener("click", () => moveButton(no2));
+
+  yes2.onclick = showTrustQuestion;
+}
+
+// Third question: trust
+function showTrustQuestion() {
+  document.body.innerHTML = `
+    <h2>Do you trust me? 🤔</h2>
+    <button id="yes3">Yes 💕</button>
+    <button id="no3">No 😒</button>
+  `;
+
+  const yes3 = document.getElementById("yes3");
+  const no3 = document.getElementById("no3");
+
+  yes3.style.position = no3.style.position = "absolute";
+  yes3.style.left = "45%";
+  yes3.style.top = "60%";
+  no3.style.left = "55%";
+  no3.style.top = "60%";
+
+  // Prompt input for Yes
+  yes3.onclick = () => {
+    const answer = prompt("I wanna know how much do you trust me 💖");
+    if(answer) {
+        alert("You said: " + answer);
+    }
+    finalMessage();
+  };
+
+  // Prompt input for No
+  no3.onclick = () => {
+    const answer = prompt("I understand, I would love to know what can I do to earn that trust 💕");
+    if(answer) {
+        alert("You said: " + answer);
+    }
+    finalMessage();
+  };
+}
+
+// Final sweet message
+function finalMessage() {
+  document.body.innerHTML = `
+    <h2>❤️ For You ❤️</h2>
+    <p style="font-size:20px; padding:20px; max-width:600px; margin:0 auto;">
+      Out of everyone in the world… somehow I ended up with you, ya Albatul.  
+      And yeah, I’m not letting go 🫂.   
+      <br><br>
+      – Yours, always.
+    </p>
+  `;
+}
+
+// Initial Yes button
+document.getElementById("yes").onclick = yesClick;
+</script>
+
+</body>
+</html>
